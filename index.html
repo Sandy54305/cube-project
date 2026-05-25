@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>3D Cube</title>
+
+<style>
+body {
+    margin: 0;
+    background: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    perspective: 1000px;
+}
+
+.cube {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    transform-style: preserve-3d;
+    animation: rotate 8s infinite linear;
+}
+
+.face {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    border: 2px solid white;
+    opacity: 0.9;
+}
+
+.front  { background: red;    transform: rotateY(0deg) translateZ(100px); }
+.back   { background: blue;   transform: rotateY(180deg) translateZ(100px); }
+.right  { background: green;  transform: rotateY(90deg) translateZ(100px); }
+.left   { background: yellow; transform: rotateY(-90deg) translateZ(100px); }
+.top    { background: orange; transform: rotateX(90deg) translateZ(100px); }
+.bottom { background: purple; transform: rotateX(-90deg) translateZ(100px); }
+
+@keyframes rotate {
+    from {
+        transform: rotateX(0deg) rotateY(0deg);
+    }
+    to {
+        transform: rotateX(360deg) rotateY(360deg);
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="cube">
+    <div class="face front"></div>
+    <div class="face back"></div>
+    <div class="face right"></div>
+    <div class="face left"></div>
+    <div class="face top"></div>
+    <div class="face bottom"></div>
+</div>
+
+</body>
+</html>

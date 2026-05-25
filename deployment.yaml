@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cube-deployment
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: cube
+
+  template:
+    metadata:
+      labels:
+        app: cube
+
+    spec:
+      containers:
+      - name: cube-container
+        image: cube-app:v1
+        imagePullPolicy: Never
+
+        ports:
+        - containerPort: 80
